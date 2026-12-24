@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Submit your game | Made With Gemini Games</title><meta name="description" content="Add your original game so players can find it. Free."><link rel="canonical" href="https://madewithgemini-games.mannohydra.workers.dev/submit/">
+<meta property="og:title" content="Submit your game | Made With Gemini Games"><meta property="og:description" content="Add your original game so players can find it. Free.">
+<link rel="stylesheet" href="/app.css"><style>:root{--acc:#2f7de1}</style></head><body><div class="wrap">
+<nav><b><a href="/">Made With Gemini Games</a></b><a href="https://playmadewithai.mannohydra.workers.dev/">All games</a><a href="https://madewithclaude-games.mannohydra.workers.dev/">Claude</a><a href="https://madewithgemini-games.mannohydra.workers.dev/">Gemini</a><a href="https://madewithchatgpt-games.mannohydra.workers.dev/">ChatGPT</a><a href="https://madewithaitools-games.mannohydra.workers.dev/">Other AI</a></nav>
+<main>
+<h1>Submit your game</h1><p>Free. Paste the link where people can play or download it. A person checks every game before it appears.</p>
+<form id="submit" class="card">
+<label for="t">Game name</label><input id="t" name="title" maxlength="80" required>
+<label for="m">Your name or studio</label><input id="m" name="maker" maxlength="60" required>
+<label for="u">Link to the game (https)</label><input id="u" name="url" type="url" maxlength="300" placeholder="https://" required>
+<label for="st">Where is it?</label><select id="st" name="store"><option>Google Play</option><option>App Store</option><option>Steam</option><option>Web browser</option><option>itch.io</option><option>Other</option></select>
+<label>AI tools you built it with</label><div class="checks"><label><input type="checkbox" name="tools" value="Claude"> Claude</label><label><input type="checkbox" name="tools" value="Gemini" checked> Gemini</label><label><input type="checkbox" name="tools" value="ChatGPT"> ChatGPT</label><label><input type="checkbox" name="tools" value="Other"> Other AI tool</label></div>
+<label for="d">Short description</label><textarea id="d" name="description" rows="3" maxlength="300" required></textarea>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label><input type="checkbox" name="own" value="1" required style="width:auto"> This is my own original game and I agree to the <a href="/rules/">rules</a>.</label>
+<p><button type="submit">Send for review</button></p><p id="msg" role="status"></p></form></main>
+<footer><p>Made With Gemini Games is an independent fan directory. It is not made or endorsed by Anthropic, Google, OpenAI or any other AI company. Product names belong to their owners. Listings are sent in by their makers.</p><p><a href="/submit/">Submit a game</a> · <a href="/report/">Report a listing</a> · <a href="/rules/">Rules and privacy</a></p></footer>
+</div><script>window.CFG={"api":"https://playmadewithai.mannohydra.workers.dev","tool":"Gemini","seed":[]}</script><script src="/client.js" defer></script></body></html>

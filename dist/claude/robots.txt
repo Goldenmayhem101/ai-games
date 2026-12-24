@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://madewithclaude-games.mannohydra.workers.dev/sitemap.xml

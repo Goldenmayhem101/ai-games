@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review games</title><meta name="description" content="Owner review page."><link rel="canonical" href="https://playmadewithai.mannohydra.workers.dev/admin/">
+<meta property="og:title" content="Review games"><meta property="og:description" content="Owner review page.">
+<link rel="stylesheet" href="/app.css"><style>:root{--acc:#7c5cff}</style></head><body><div class="wrap">
+<nav><b><a href="/">Play Made With AI</a></b><a href="https://playmadewithai.mannohydra.workers.dev/">All games</a><a href="https://madewithclaude-games.mannohydra.workers.dev/">Claude</a><a href="https://madewithgemini-games.mannohydra.workers.dev/">Gemini</a><a href="https://madewithchatgpt-games.mannohydra.workers.dev/">ChatGPT</a><a href="https://madewithaitools-games.mannohydra.workers.dev/">Other AI</a></nav>
+<main><meta name="robots" content="noindex">
+<h1>Review games</h1><div class="card"><label for="k">Owner key</label><input id="k" type="password" autocomplete="current-password"><p><button id="load">Show submissions</button></p><p id="am"></p></div><div id="list" class="grid"></div>
+<script>(function(){var $=function(i){return document.getElementById(i)};
+function call(p,o){o.key=$('k').value;return fetch('/api/admin/'+p,{method:'POST',body:JSON.stringify(o)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j})})}
+function el(t,x){var e=document.createElement(t);if(x)e.textContent=x;return e}
+function load(){call('list',{}).then(function(d){$('list').textContent='';$('am').textContent=d.games.length+' games, '+d.reports.length+' reports';
+d.games.forEach(function(g){var c=el('article');c.className='card';c.appendChild(el('h3',g.title+' ('+g.status+')'));c.appendChild(el('p',g.maker+' | '+g.store+' | '+g.tools));c.appendChild(el('p',g.description));c.appendChild(el('p',g.url));
+var a=el('a','Open link');a.href=g.url;a.target='_blank';a.rel='noopener noreferrer';c.appendChild(a);
+[['approved','Approve'],['removed','Remove']].forEach(function(x){var b=el('button',x[1]);b.onclick=function(){call('set',{id:g.id,status:x[0]}).then(load)};c.appendChild(b)});$('list').appendChild(c)});
+d.reports.forEach(function(r){var c=el('article');c.className='card';c.appendChild(el('h3','Report'));c.appendChild(el('p',r.url));c.appendChild(el('p',r.reason));$('list').appendChild(c)})}).catch(function(e){$('am').textContent=e.message})}
+$('load').onclick=load})()</script></main>
+<footer><p>Play Made With AI is an independent fan directory. It is not made or endorsed by Anthropic, Google, OpenAI or any other AI company. Product names belong to their owners. Listings are sent in by their makers.</p><p><a href="/submit/">Submit a game</a> · <a href="/report/">Report a listing</a> · <a href="/rules/">Rules and privacy</a></p></footer>
+</div></body></html>

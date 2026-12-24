@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://madewithchatgpt-games.mannohydra.workers.dev/sitemap.xml

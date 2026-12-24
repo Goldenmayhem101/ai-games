@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://madewithaitools-games.mannohydra.workers.dev/sitemap.xml
