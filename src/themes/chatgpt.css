@@ -1,0 +1,23 @@
+/* Clean white chart: a ranked list you vote on. */
+body.t-chatgpt{color-scheme:light;--bg:#fff;--panel:#f7f8f8;--card:#fff;--line:#e3e7e6;--ink:#141817;--mut:#626d6a;--acc:#0b7a5e;background:#fff}
+.t-chatgpt .wrap{max-width:860px}
+.t-chatgpt header{border-bottom:1px solid var(--line)}.t-chatgpt .logo i{border-radius:99px}.t-chatgpt .logo i path{fill:#fff}
+.t-chatgpt header ~ nav{padding-top:12px}
+.t-chatgpt .btn{color:#fff;border-radius:99px}.t-chatgpt .btn.ghost{color:var(--ink)}
+.t-chatgpt .chip[aria-pressed=true],.t-chatgpt .chip[aria-current=page]{background:var(--ink);border-color:var(--ink);color:#fff}
+.t-chatgpt .title{margin:30px 0 6px}
+.t-chatgpt #featured{display:none}
+.t-chatgpt .grid{display:block;counter-reset:rank;border-top:2px solid var(--ink)}
+.t-chatgpt .card{counter-increment:rank;display:grid;grid-template-columns:52px 176px minmax(0,1fr);align-items:center;gap:14px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 0}
+.t-chatgpt .card::before{content:counter(rank);font-size:2rem;font-weight:800;text-align:center;color:var(--mut)}
+.t-chatgpt .card:first-child::before{color:var(--acc)}
+.t-chatgpt .card:hover{transform:none;background:var(--panel)}
+.t-chatgpt .shot{border-radius:10px}.t-chatgpt .shot img{aspect-ratio:1024/500}.t-chatgpt .pill{display:none}
+.t-chatgpt .body{padding:0 76px 0 0}.t-chatgpt .desc{-webkit-line-clamp:1;margin:2px 0 6px}
+.t-chatgpt .foot{justify-content:flex-start}
+.t-chatgpt .foot .like{position:absolute;right:6px;top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:center;width:58px;border-radius:12px;padding:8px 0;background:#fff;color:var(--ink)}
+.t-chatgpt .foot .like.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.t-chatgpt .like{background:#fff;color:var(--ink)}
+.t-chatgpt .cta{background:var(--panel)}.t-chatgpt .cta p{color:var(--mut)}.t-chatgpt .steps b{color:#fff}
+@media(max-width:620px){.t-chatgpt .card{grid-template-columns:30px 104px minmax(0,1fr)}.t-chatgpt .card::before{font-size:1.3rem}.t-chatgpt .desc{display:none}}
+.t-chatgpt #preview .card{grid-template-columns:24px 84px minmax(0,1fr)}.t-chatgpt #preview .desc{display:none}

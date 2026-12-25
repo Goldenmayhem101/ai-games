@@ -42,7 +42,7 @@ function heroHTML(g, cfg) {
 
   /* home */
   if ($('grid')) {
-    var state = { q: new URLSearchParams(location.search).get('q') || '', store: '', genre: '', sort: 'new' }, at = 0, timer;
+    var state = { q: new URLSearchParams(location.search).get('q') || '', store: '', genre: '', sort: C.sort || 'new' }, at = 0, timer;
     var q = $('q'); q.value = state.q; q.form.onsubmit = function (e) { e.preventDefault(); };
     var chips = function (box, key, values, all) {
       $(box).innerHTML = [''].concat(values).map(function (v) { return '<button class="chip" type="button" data-k="' + key + '" data-v="' + esc(v) + '" aria-pressed="' + (state[key] === v) + '">' + esc(v || all) + '</button>'; }).join('');

@@ -1,0 +1,21 @@
+/* Deep space: drifting stars, glowing floating picture tiles. */
+body.t-gemini{--bg:#040718;--panel:#0d1435cc;--card:#0d1435;--line:#2a3a7a;--acc:#7cb0ff;background:radial-gradient(700px 500px at 12% 8%,#3b2a8c55,transparent 70%),radial-gradient(800px 600px at 90% 55%,#0e6f9c44,transparent 70%),var(--bg);background-attachment:fixed}
+body.t-gemini::before{content:"";position:fixed;inset:-240px 0 0 0;z-index:-1;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 30px 40px,#fff,transparent),radial-gradient(1px 1px at 150px 120px,#cfe0ff,transparent),radial-gradient(2px 2px at 210px 60px,#9fc0ff,transparent),radial-gradient(1px 1px at 90px 200px,#fff,transparent);background-size:240px 240px;opacity:.55}
+.t-gemini header{justify-content:center}.t-gemini .logo{margin-right:auto}.t-gemini .logo i{border-radius:99px;box-shadow:0 0 22px var(--acc)}
+.t-gemini header ~ nav{justify-content:safe center}
+.t-gemini .btn,.t-gemini input{border-radius:99px}
+.t-gemini .title{text-align:center;margin:34px 0 26px}.t-gemini .title h1{font-weight:300;font-size:clamp(2rem,7vw,3.8rem);background:linear-gradient(90deg,#8fc0ff,#c6a6ff,#7fe7ff);-webkit-background-clip:text;background-clip:text;color:transparent}.t-gemini .title p{margin:10px auto 0}
+.t-gemini .hero{display:block;position:relative;border-radius:34px;box-shadow:0 0 60px #4c93ff55}
+.t-gemini .heroshot img{aspect-ratio:1024/460}
+.t-gemini .heroinfo{margin:-60px auto 20px;position:relative;max-width:620px;width:92%;text-align:center;background:#0b1233e6;border:1px solid var(--line);border-radius:26px;backdrop-filter:blur(10px)}.t-gemini .heroinfo .row{justify-content:center}
+.t-gemini .bar{justify-content:center;text-align:center}.t-gemini .bar h2{width:100%}
+.t-gemini #stores,.t-gemini #genres{justify-content:safe center}
+.t-gemini .grid{gap:30px;padding:14px 0}
+.t-gemini .card{border-radius:30px;box-shadow:0 12px 40px #1c3f9a66}
+.t-gemini .card:nth-child(3n+2){margin-top:28px}
+.t-gemini .body{background:linear-gradient(#0d1435,#101c4a);text-align:center}.t-gemini .foot{justify-content:center}
+.t-gemini .steps div{border-radius:28px;text-align:center}.t-gemini .steps b{margin:0 auto 8px}
+.t-gemini .cta{justify-content:center;text-align:center;border-radius:34px;background:linear-gradient(120deg,#1b2a6b,#3a1f73)}
+@media(prefers-reduced-motion:no-preference){
+body.t-gemini::before{animation:drift 40s linear infinite}@keyframes drift{to{transform:translateY(240px)}}
+.t-gemini .card{animation:bob 7s ease-in-out infinite}.t-gemini .card:nth-child(3n+2){animation-delay:-2.3s}.t-gemini .card:nth-child(3n){animation-delay:-4.6s}@keyframes bob{50%{translate:0 -9px}}}

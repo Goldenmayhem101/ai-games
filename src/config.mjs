@@ -1,15 +1,15 @@
 export const API = 'https://playmadewithai.mannohydra.workers.dev';
 const u = n => `https://${n}.mannohydra.workers.dev`;
 export const SITES = [
-  { key: 'hub', worker: 'playmadewithai', tool: '', chip: 'All games', name: 'Play Made With AI', h1: 'Games made with AI', color: '#8b6cff',
+  { key: 'hub', worker: 'playmadewithai', tool: '', chip: 'All games', name: 'Play Made With AI', h1: 'Games made with AI', color: '#8b6cff', bg: '#0b0d15', list: 'All games',
     intro: 'Discover games people built with AI, on phones, PC and the web. Made one? Get it seen.' },
-  { key: 'claude', worker: 'madewithclaude-games', tool: 'Claude', chip: 'Claude', name: 'Made With Claude Games', h1: 'Games made with Claude', color: '#ee8a4a',
+  { key: 'claude', worker: 'madewithclaude-games', tool: 'Claude', chip: 'Claude', name: 'Made With Claude Games', h1: 'Games made with Claude', color: '#ee8a4a', bg: '#f6efe4', list: 'The stories',
     intro: 'Games whose makers built them with help from Claude or Claude Code.' },
-  { key: 'gemini', worker: 'madewithgemini-games', tool: 'Gemini', chip: 'Gemini', name: 'Made With Gemini Games', h1: 'Games made with Gemini', color: '#4c93ff',
+  { key: 'gemini', worker: 'madewithgemini-games', tool: 'Gemini', chip: 'Gemini', name: 'Made With Gemini Games', h1: 'Games made with Gemini', color: '#4c93ff', bg: '#040718', list: 'Explore the games',
     intro: 'Games whose makers built them with help from Google Gemini.' },
-  { key: 'chatgpt', worker: 'madewithchatgpt-games', tool: 'ChatGPT', chip: 'ChatGPT', name: 'Made With ChatGPT Games', h1: 'Games made with ChatGPT', color: '#1fbf95',
+  { key: 'chatgpt', worker: 'madewithchatgpt-games', tool: 'ChatGPT', chip: 'ChatGPT', name: 'Made With ChatGPT Games', h1: 'Games made with ChatGPT', color: '#1fbf95', bg: '#ffffff', list: 'The chart', sort: 'top',
     intro: 'Games whose makers built them with help from ChatGPT or Codex.' },
-  { key: 'tools', worker: 'madewithaitools-games', tool: 'Other', chip: 'Other AI', name: 'AI Tool Games', h1: 'Games made with other AI tools', color: '#ef5a9d',
+  { key: 'tools', worker: 'madewithaitools-games', tool: 'Other', chip: 'Other AI', name: 'AI Tool Games', h1: 'Games made with other AI tools', color: '#ef5a9d', bg: '#12031f', list: 'The arcade',
     intro: 'Games built with Cursor, Copilot, Grok, Replit, Lovable and other AI tools.' }
 ].map(s => ({ ...s, url: u(s.worker) }));
 export const TOOLS = ['Claude', 'Gemini', 'ChatGPT', 'Other'];

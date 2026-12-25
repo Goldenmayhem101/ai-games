@@ -9,3 +9,4 @@
 - PENDING owner answer: should Moonhop and Ludo Mayhem be tagged "Claude"? (left untagged)
 - Competitors looked at have hundreds to thousands of games; ours starts with 3. Our angle: store games (Google Play, App Store, Steam).
 - Links only; no game file uploads. Starter listings must be real and live.
+- APPROVED + LIVE (25 Dec): each site has its own look and layout (owner asked because they looked identical): hub unchanged dark; Claude warm paper magazine; Gemini space with floating tiles; ChatGPT white ranked list (sorted by likes); Other AI retro arcade cabinets. Styles in src/themes/. Checked desktop and phone screenshots before publishing; live pages and styles checked.

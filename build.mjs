@@ -13,7 +13,7 @@ for (const s of SITES) {
   const isHub = s.key === 'hub';
   const seed = SEED.filter(g => !s.tool || g.tools.includes(s.tool));
   // Every site keeps all starter games, so an empty tool site can still show "more AI-made games".
-  const cfg = { api: isHub ? '' : process.env.API || API, tool: s.tool, hub: isHub, name: s.name, seed: SEED };
+  const cfg = { api: isHub ? '' : process.env.API || API, tool: s.tool, hub: isHub, name: s.name, sort: s.sort, seed: SEED };
   const icon = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${s.color}"/><path d="M24 18l22 14-22 14z" fill="#0b0d15"/></svg>`)}`;
   const chips = SITES.map(x => `<a class="chip" href="${x.url}/"${x.key === s.key ? ' aria-current="page"' : ''}>${esc(x.chip)}</a>`).join('');
   const note = `${esc(s.name)} is an independent fan directory. It is not made or endorsed by Anthropic, Google, OpenAI or any other AI company. Product names belong to their owners. Listings are sent in by their makers.`;
@@ -21,10 +21,10 @@ for (const s of SITES) {
   const page = (path, title, desc, body, { script = true, head = '', canonical = true } = {}) => {
     fs.mkdirSync(`${dir}${path}`, { recursive: true });
     fs.writeFileSync(`${dir}${path}index.html`, `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0d15">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="${s.bg}">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">${canonical ? `<link rel="canonical" href="${s.url}${path}">` : ''}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${s.url}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${icon}"><link rel="stylesheet" href="/app.css"><style>:root{--acc:${s.color}}</style>${head}</head><body><div class="wrap">
+<link rel="icon" href="${icon}"><link rel="stylesheet" href="/app.css"><style>:root{--acc:${s.color}}</style>${head}</head><body class="t-${s.key}"><div class="wrap">
 <header><a class="logo" href="/"><i><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l12 7-12 7z" fill="#0b0d15"/></svg></i>${esc(s.name)}</a>
 <form class="search" action="/" role="search"><input id="q" name="q" type="search" placeholder="Search games or makers" aria-label="Search games"></form><a class="btn" href="/submit/">Submit a game</a></header>
 <nav class="chips" aria-label="Our game sites">${chips}</nav>
@@ -45,7 +45,7 @@ for (const s of SITES) {
 <section class="title"><h1>${esc(s.h1)}</h1><p>${esc(s.intro)}</p></section>
 <div id="featured"${seed.length ? '' : ' hidden'}><section class="hero" id="hero" aria-label="Featured game">${seed.length ? heroHTML(seed[0], cfg) : ''}</section><div class="dots" id="dots"></div></div>
 <section class="panel first" id="first"${seed.length ? ' hidden' : ''}><h2>Be the first ${esc(s.chip)} game here</h2><p>No one has listed one yet. The first game gets the featured spot at the top of this page.</p><a class="btn" href="/submit/">Submit your game</a></section>
-<section id="browse"${seed.length ? '' : ' hidden'}><div class="bar"><h2>All games</h2><div class="row"><button class="chip" type="button" data-sort="new" aria-pressed="true">Newest</button><button class="chip" type="button" data-sort="top" aria-pressed="false">Most liked</button><button class="chip" type="button" id="surprise">Surprise me</button></div></div>
+<section id="browse"${seed.length ? '' : ' hidden'}><div class="bar"><h2>${esc(s.list)}</h2><div class="row"><button class="chip" type="button" data-sort="new" aria-pressed="true">Newest</button><button class="chip" type="button" data-sort="top" aria-pressed="false">Most liked</button><button class="chip" type="button" id="surprise">Surprise me</button></div></div>
 <div class="chips" id="stores"></div><div class="chips" id="genres"></div>
 <div class="grid" id="grid">${seed.map(g => cardHTML(g, cfg)).join('')}</div><p class="panel" id="none" hidden>Nothing matches. Try another search or filter.</p></section>
 <section id="more"${seed.length ? ' hidden' : ''}><h2 class="sec">More AI-made games</h2><div class="grid" id="moregrid">${seed.length ? '' : SEED.map(g => cardHTML(g, cfg)).join('')}</div></section>
@@ -87,7 +87,7 @@ for (const s of SITES) {
     fs.copyFileSync('src/admin.js', `${dir}/admin.js`);
   }
 
-  fs.copyFileSync('src/app.css', `${dir}/app.css`);
+  fs.writeFileSync(`${dir}/app.css`, read('src/app.css') + read(`src/themes/${s.key}.css`));
   fs.writeFileSync(`${dir}/client.js`, client);
   for (const g of SEED) fs.copyFileSync(`src${g.img}`, `${dir}${g.img}`);
   fs.copyFileSync(`src/img/og-${s.key}.jpg`, `${dir}/img/og.jpg`);
