@@ -11,7 +11,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "playmadewithai"
+      "database_name": "playmadewithai",
+      "database_id": "6b531dc6-3ad9-42ed-9425-1d761d500cc3"
     }
   ]
 }

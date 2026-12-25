@@ -11,7 +11,8 @@
     return fetch(C.api + '/api/' + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Something went wrong.'); return j; }); });
   }
-  var friendly = function (x) { return x.message === 'Failed to fetch' ? 'Could not reach the server. Try again later.' : x.message; };
+  // Our own messages are plain Errors; anything else is the browser failing to connect.
+  var friendly = function (x) { return x.name === 'Error' ? x.message : 'Could not reach the server. Try again later.'; };
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-like]'); if (!b || liked[b.dataset.like]) return;
     var slug = b.dataset.like, n = b.querySelector('b'); liked[slug] = 1; n.textContent = +n.textContent + 1; marks();
@@ -35,16 +36,17 @@
       at = at % f.length; $('hero').innerHTML = heroHTML(f[at], C);
       $('dots').innerHTML = f.length < 2 ? '' : f.map(function (g, i) { return '<button type="button" data-hero="' + i + '" aria-label="Show ' + esc(g.title) + '" aria-current="' + (i === at) + '"></button>'; }).join('');
     };
+    var found = function (g) { return (g.title + ' ' + g.maker + ' ' + g.description + ' ' + g.genre).toLowerCase().indexOf(state.q.toLowerCase()) > -1; };
     var list = function () {
-      var s = state.q.toLowerCase(), l = mine(games).filter(function (g) {
-        return (!state.store || g.store === state.store) && (!state.genre || g.genre === state.genre) && (g.title + ' ' + g.maker + ' ' + g.description + ' ' + g.genre).toLowerCase().indexOf(s) > -1;
+      var l = mine(games).filter(function (g) {
+        return (!state.store || g.store === state.store) && (!state.genre || g.genre === state.genre) && found(g);
       });
       return state.sort === 'top' ? top(l) : l;
     };
     var draw = function () {
-      var all = mine(games), l = list(), others = all.length ? [] : games;
+      var all = mine(games), l = list();
       $('featured').hidden = !all.length || !!state.q; $('first').hidden = !!all.length; $('browse').hidden = !all.length;
-      $('more').hidden = !others.length; $('moregrid').innerHTML = cards(others);
+      $('more').hidden = !!all.length; $('moregrid').innerHTML = all.length ? '' : cards(games.filter(found)) || '<p class="panel">Nothing matches. Try another search.</p>';
       chips('stores', 'store', uniq(all, 'store'), 'All platforms'); chips('genres', 'genre', uniq(all, 'genre'), 'All types');
       $('grid').innerHTML = cards(l); $('none').hidden = !!l.length || !all.length;
       document.querySelectorAll('[data-sort]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.sort === state.sort); });
@@ -73,7 +75,8 @@
       }
       var key = JSON.stringify(g); if (key === shown) return; shown = key;
       document.title = g.title + ' | ' + C.name;
-      var canon = document.querySelector('link[rel=canonical]'); if (canon) canon.href = (C.api || location.origin) + '/g/' + encodeURIComponent(g.slug);
+      var canon = document.querySelector('link[rel=canonical]') || document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'canonical' }));
+      canon.href = (C.api || location.origin) + '/g/' + encodeURIComponent(g.slug);
       $('game').innerHTML = '<p class="hint"><a href="/">All games</a> / ' + esc(g.genre) + '</p><div class="detail"><img src="' + esc(imgSrc(g, C)) + '" alt="' + esc(g.title) + '" width="1024" height="500"><div class="panel"><h1>' + esc(g.title) + '</h1><p class="by">by ' + esc(g.maker) + '</p><p>' + esc(g.description) + '</p>' +
         '<div class="row"><a class="btn" href="' + esc(g.url) + '" target="_blank" rel="noopener nofollow ugc">' + esc(actionLabel(g.store)) + '</a>' + likeButton(g) + '<button class="btn ghost" type="button" id="share">Share</button></div>' +
         '<dl><dt>Platform</dt><dd>' + esc(g.store) + '</dd><dt>Type</dt><dd>' + esc(g.genre) + '</dd><dt>Made with</dt><dd>' + (toolTags(g) || 'Not stated') + '</dd></dl>' +

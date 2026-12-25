@@ -18,11 +18,11 @@ for (const s of SITES) {
   const chips = SITES.map(x => `<a class="chip" href="${x.url}/"${x.key === s.key ? ' aria-current="page"' : ''}>${esc(x.chip)}</a>`).join('');
   const note = `${esc(s.name)} is an independent fan directory. It is not made or endorsed by Anthropic, Google, OpenAI or any other AI company. Product names belong to their owners. Listings are sent in by their makers.`;
 
-  const page = (path, title, desc, body, { script = true, head = '' } = {}) => {
+  const page = (path, title, desc, body, { script = true, head = '', canonical = true } = {}) => {
     fs.mkdirSync(`${dir}${path}`, { recursive: true });
     fs.writeFileSync(`${dir}${path}index.html`, `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0d15">
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${s.url}${path}">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}">${canonical ? `<link rel="canonical" href="${s.url}${path}">` : ''}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${s.url}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${icon}"><link rel="stylesheet" href="/app.css"><style>:root{--acc:${s.color}}</style>${head}</head><body><div class="wrap">
 <header><a class="logo" href="/"><i><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l12 7-12 7z" fill="#0b0d15"/></svg></i>${esc(s.name)}</a>
@@ -53,7 +53,7 @@ for (const s of SITES) {
 <div class="cta"><div><h2>Made a game with AI?</h2><p>Phone, PC or browser: put it in front of new players.</p></div><a class="btn" href="/submit/">Submit your game</a></div>
 <h2 class="sec">Questions</h2>${faq.map(([a, b]) => `<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join('')}`);
 
-  page('/game/', `Game | ${s.name}`, s.intro, `<div id="game"><p class="hint">Loading...</p></div><section id="rel" hidden><h2 class="sec">More games</h2><div class="grid" id="relgrid"></div></section>`);
+  page('/game/', `Game | ${s.name}`, s.intro, `<div id="game"><p class="hint">Loading...</p></div><section id="rel" hidden><h2 class="sec">More games</h2><div class="grid" id="relgrid"></div></section>`, { canonical: isHub });
 
   page('/submit/', `Submit your game | ${s.name}`, 'Add your original AI-made game so players can find it. Free, no account.', `
 <section class="title"><h1>Submit your game</h1><p>Free and without an account. A person checks every game before it appears.</p></section>
@@ -79,7 +79,7 @@ for (const s of SITES) {
 
   page('/rules/', `Rules and privacy | ${s.name}`, 'Submission rules and privacy.', `
 <section class="title"><h1>Rules and privacy</h1></section><div class="panel"><h2>Rules</h2><ul><li>Only your own original game and pictures. No clones, stolen art or other people's characters.</li><li>No adult, hateful, gambling, scam or harmful content.</li><li>The link must go to the game or its official store page.</li><li>We may decline or remove any listing.</li><li>Games are hosted elsewhere. Download only from places you trust.</li></ul>
-<h2>Privacy</h2><p>No account or email is needed. We store what you type in the submit and report forms, and the picture you add. Submitted listings become public once approved. To limit spam and repeat likes we keep a scrambled code made from your internet address and the date, deleted after that day. Your browser remembers which games you liked. Use the report page to ask for removal.</p></div>`, { script: false });
+<h2>Privacy</h2><p>No account or email is needed. We store what you type in the submit and report forms, and the picture you add. Submitted listings become public once approved. To limit spam and repeat likes we keep a scrambled code made from your internet address and the date. It is cleared on a later day and may stay in database backups for about a week. Your browser remembers which games you liked. Use the report page to ask for removal.</p></div>`, { script: false });
 
   if (isHub) {
     page('/admin/', 'Review games', 'Owner review page.', `
@@ -97,7 +97,7 @@ for (const s of SITES) {
   if (!isHub) fs.writeFileSync(`${dir}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', '/submit/', '/rules/'].map(p => `<url><loc>${s.url}${p}</loc></url>`).join('')}</urlset>`);
 
   const conf = { name: s.worker, compatibility_date: '2026-12-01', workers_dev: true, assets: { directory: `./dist/${s.key}` } };
-  if (isHub) Object.assign(conf, { main: 'src/worker.js', keep_vars: true, assets: { ...conf.assets, binding: 'ASSETS' }, d1_databases: [{ binding: 'DB', database_name: 'playmadewithai' }] });
+  if (isHub) Object.assign(conf, { main: 'src/worker.js', keep_vars: true, assets: { ...conf.assets, binding: 'ASSETS' }, d1_databases: [{ binding: 'DB', database_name: 'playmadewithai', database_id: '6b531dc6-3ad9-42ed-9425-1d761d500cc3' }] });
   fs.writeFileSync(`wrangler.${s.key}.jsonc`, JSON.stringify(conf, null, 2) + '\n');
 }
 console.log('built', SITES.length, 'sites');
